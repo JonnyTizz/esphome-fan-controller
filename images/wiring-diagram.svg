@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 848" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="1120" height="848" fill="#ffffff"/>
+
+  <!-- Title + warning -->
+  <text x="560" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#263238">ESPHome 3-Fan Speed Controller &#8212; Wiring Diagram</text>
+  <text x="560" y="58" text-anchor="middle" font-size="13" fill="#b71c1c">&#9888; Tie ALL grounds together. Set the buck converter output to exactly 3.3 V (measure it) before wiring the ESP32.</text>
+
+  <!-- ===================== POWER RAILS (buses) ===================== -->
+  <line x1="70" y1="80" x2="1080" y2="80" stroke="#e53935" stroke-width="5"/>
+  <text x="70" y="74" font-size="13" font-weight="bold" fill="#e53935">+12 V RAIL</text>
+  <line x1="70" y1="748" x2="1080" y2="748" stroke="#263238" stroke-width="5"/>
+  <text x="70" y="768" font-size="13" font-weight="bold" fill="#263238">GND RAIL (common)</text>
+
+  <!-- ===================== WIRES (drawn under the boxes) ===================== -->
+  <!-- 12V supply -->
+  <polyline points="230,325 260,325 260,80" fill="none" stroke="#e53935" stroke-width="2.5"/>
+  <polyline points="230,375 280,375 280,748" fill="none" stroke="#263238" stroke-width="2.5"/>
+  <!-- Buck: in from 12V, out 3.3V, grounds -->
+  <polyline points="230,485 305,485 305,80" fill="none" stroke="#e53935" stroke-width="2.5"/>
+  <polyline points="230,505 330,505 330,748" fill="none" stroke="#263238" stroke-width="2.5"/>
+  <polyline points="230,540 380,540 380,320 430,320" fill="none" stroke="#fb8c00" stroke-width="2.5"/>
+  <polyline points="230,560 355,560 355,748" fill="none" stroke="#263238" stroke-width="2.5"/>
+  <!-- ESP32 GND -->
+  <polyline points="430,360 405,360 405,748" fill="none" stroke="#263238" stroke-width="2.5"/>
+
+  <!-- Fan 12V feeds (red risers off the top rail) -->
+  <polyline points="820,80 820,140 860,140" fill="none" stroke="#e53935" stroke-width="2.5"/>
+  <polyline points="800,80 800,330 860,330" fill="none" stroke="#e53935" stroke-width="2.5"/>
+  <polyline points="780,80 780,520 860,520" fill="none" stroke="#e53935" stroke-width="2.5"/>
+  <!-- Fan GND returns (black risers to the bottom rail) -->
+  <polyline points="860,170 835,170 835,748" fill="none" stroke="#263238" stroke-width="2.5"/>
+  <polyline points="860,360 815,360 815,748" fill="none" stroke="#263238" stroke-width="2.5"/>
+  <polyline points="860,550 795,550 795,748" fill="none" stroke="#263238" stroke-width="2.5"/>
+
+  <!-- PWM (blue): GPIO13 -> shared bus -> every fan -->
+  <polyline points="650,330 720,330" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+  <line x1="720" y1="200" x2="720" y2="580" stroke="#1e88e5" stroke-width="2.5"/>
+  <polyline points="720,200 860,200" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+  <polyline points="720,390 860,390" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+  <polyline points="720,580 860,580" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+
+  <!-- Tach (green, optional): one GPIO per fan -->
+  <polyline points="650,420 690,420 690,220 860,220" fill="none" stroke="#43a047" stroke-width="2.5"/>
+  <polyline points="650,460 700,460 700,410 860,410" fill="none" stroke="#43a047" stroke-width="2.5"/>
+  <polyline points="650,500 710,500 710,600 860,600" fill="none" stroke="#43a047" stroke-width="2.5"/>
+
+  <!-- Button (purple): GPIO14 -> button -> GND -->
+  <polyline points="650,370 670,370 670,655 620,655" fill="none" stroke="#8e24aa" stroke-width="2.5"/>
+  <polyline points="470,655 445,655 445,748" fill="none" stroke="#8e24aa" stroke-width="2.5"/>
+
+  <!-- inline wire labels -->
+  <text x="296" y="534" font-size="12" fill="#fb8c00">3.3 V</text>
+  <text x="678" y="324" font-size="12" fill="#1e88e5">PWM</text>
+  <text x="612" y="214" font-size="12" fill="#43a047">Tach &#215;3 (optional)</text>
+  <text x="690" y="648" font-size="12" fill="#8e24aa">button</text>
+
+  <!-- ===================== COMPONENT BOXES ===================== -->
+  <!-- 12V supply -->
+  <rect x="70" y="300" width="160" height="100" rx="6" fill="#ffebee" stroke="#555" stroke-width="1.5"/>
+  <text x="150" y="343" text-anchor="middle" font-size="14" font-weight="bold" fill="#263238">12 V DC Supply</text>
+  <text x="150" y="362" text-anchor="middle" font-size="11" fill="#555">barrel jack, &#8805; 1 A</text>
+  <text x="224" y="329" text-anchor="end" font-size="10" fill="#555">+12V</text>
+  <text x="224" y="379" text-anchor="end" font-size="10" fill="#555">GND</text>
+
+  <!-- Buck converter -->
+  <rect x="70" y="460" width="160" height="120" rx="6" fill="#e3f2fd" stroke="#555" stroke-width="1.5"/>
+  <text x="150" y="500" text-anchor="middle" font-size="14" font-weight="bold" fill="#263238">LM2596 Buck</text>
+  <text x="150" y="519" text-anchor="middle" font-size="11" fill="#555">set OUTPUT = 3.3 V</text>
+  <text x="224" y="489" text-anchor="end" font-size="10" fill="#555">IN+</text>
+  <text x="224" y="509" text-anchor="end" font-size="10" fill="#555">IN&#8722;</text>
+  <text x="224" y="544" text-anchor="end" font-size="10" fill="#555">OUT+</text>
+  <text x="224" y="564" text-anchor="end" font-size="10" fill="#555">OUT&#8722;</text>
+
+  <!-- ESP32 -->
+  <rect x="430" y="250" width="220" height="320" rx="6" fill="#f1f8e9" stroke="#555" stroke-width="1.5"/>
+  <text x="540" y="280" text-anchor="middle" font-size="17" font-weight="bold" fill="#263238">ESP32</text>
+  <text x="540" y="299" text-anchor="middle" font-size="12" fill="#555">NodeMCU-32S</text>
+  <text x="436" y="324" text-anchor="start" font-size="12" fill="#263238">3V3</text>
+  <text x="436" y="364" text-anchor="start" font-size="12" fill="#263238">GND</text>
+  <text x="644" y="334" text-anchor="end" font-size="12" fill="#263238">GPIO13</text>
+  <text x="644" y="374" text-anchor="end" font-size="12" fill="#263238">GPIO14</text>
+  <text x="644" y="424" text-anchor="end" font-size="12" fill="#263238">GPIO25</text>
+  <text x="644" y="464" text-anchor="end" font-size="12" fill="#263238">GPIO26</text>
+  <text x="644" y="504" text-anchor="end" font-size="12" fill="#263238">GPIO27</text>
+
+  <!-- Fans -->
+  <rect x="860" y="110" width="200" height="120" rx="6" fill="#fce4ec" stroke="#555" stroke-width="1.5"/>
+  <text x="985" y="150" text-anchor="middle" font-size="15" font-weight="bold" fill="#263238">Fan 1</text>
+  <text x="985" y="168" text-anchor="middle" font-size="11" fill="#555">4-pin PWM</text>
+  <text x="868" y="144" text-anchor="start" font-size="10" fill="#555">+12V</text>
+  <text x="868" y="174" text-anchor="start" font-size="10" fill="#555">GND</text>
+  <text x="868" y="204" text-anchor="start" font-size="10" fill="#555">PWM</text>
+  <text x="868" y="224" text-anchor="start" font-size="10" fill="#555">Tach</text>
+
+  <rect x="860" y="300" width="200" height="120" rx="6" fill="#fce4ec" stroke="#555" stroke-width="1.5"/>
+  <text x="985" y="340" text-anchor="middle" font-size="15" font-weight="bold" fill="#263238">Fan 2</text>
+  <text x="985" y="358" text-anchor="middle" font-size="11" fill="#555">4-pin PWM</text>
+  <text x="868" y="334" text-anchor="start" font-size="10" fill="#555">+12V</text>
+  <text x="868" y="364" text-anchor="start" font-size="10" fill="#555">GND</text>
+  <text x="868" y="394" text-anchor="start" font-size="10" fill="#555">PWM</text>
+  <text x="868" y="414" text-anchor="start" font-size="10" fill="#555">Tach</text>
+
+  <rect x="860" y="490" width="200" height="120" rx="6" fill="#fce4ec" stroke="#555" stroke-width="1.5"/>
+  <text x="985" y="530" text-anchor="middle" font-size="15" font-weight="bold" fill="#263238">Fan 3</text>
+  <text x="985" y="548" text-anchor="middle" font-size="11" fill="#555">4-pin PWM</text>
+  <text x="868" y="524" text-anchor="start" font-size="10" fill="#555">+12V</text>
+  <text x="868" y="554" text-anchor="start" font-size="10" fill="#555">GND</text>
+  <text x="868" y="584" text-anchor="start" font-size="10" fill="#555">PWM</text>
+  <text x="868" y="604" text-anchor="start" font-size="10" fill="#555">Tach</text>
+
+  <!-- Button -->
+  <rect x="470" y="625" width="150" height="70" rx="6" fill="#ede7f6" stroke="#555" stroke-width="1.5"/>
+  <text x="545" y="655" text-anchor="middle" font-size="14" font-weight="bold" fill="#263238">Push Button</text>
+  <text x="545" y="674" text-anchor="middle" font-size="11" fill="#555">momentary</text>
+
+  <!-- ===================== CONNECTION DOTS ===================== -->
+  <!-- bus taps / branches / pin connections (a dot = an electrical join) -->
+  <g fill="#e53935">
+    <circle cx="260" cy="80" r="4"/><circle cx="305" cy="80" r="4"/>
+    <circle cx="820" cy="80" r="4"/><circle cx="800" cy="80" r="4"/><circle cx="780" cy="80" r="4"/>
+    <circle cx="230" cy="325" r="3.5"/><circle cx="230" cy="485" r="3.5"/>
+    <circle cx="860" cy="140" r="3.5"/><circle cx="860" cy="330" r="3.5"/><circle cx="860" cy="520" r="3.5"/>
+  </g>
+  <g fill="#263238">
+    <circle cx="280" cy="748" r="4"/><circle cx="330" cy="748" r="4"/><circle cx="355" cy="748" r="4"/>
+    <circle cx="405" cy="748" r="4"/><circle cx="835" cy="748" r="4"/><circle cx="815" cy="748" r="4"/>
+    <circle cx="795" cy="748" r="4"/><circle cx="445" cy="748" r="4"/>
+    <circle cx="230" cy="375" r="3.5"/><circle cx="230" cy="505" r="3.5"/><circle cx="230" cy="560" r="3.5"/>
+    <circle cx="430" cy="360" r="3.5"/>
+    <circle cx="860" cy="170" r="3.5"/><circle cx="860" cy="360" r="3.5"/><circle cx="860" cy="550" r="3.5"/>
+  </g>
+  <g fill="#fb8c00">
+    <circle cx="230" cy="540" r="3.5"/><circle cx="430" cy="320" r="3.5"/>
+  </g>
+  <g fill="#1e88e5">
+    <circle cx="650" cy="330" r="3.5"/><circle cx="720" cy="330" r="4"/>
+    <circle cx="720" cy="200" r="4"/><circle cx="720" cy="390" r="4"/><circle cx="720" cy="580" r="4"/>
+    <circle cx="860" cy="200" r="3.5"/><circle cx="860" cy="390" r="3.5"/><circle cx="860" cy="580" r="3.5"/>
+  </g>
+  <g fill="#43a047">
+    <circle cx="650" cy="420" r="3.5"/><circle cx="650" cy="460" r="3.5"/><circle cx="650" cy="500" r="3.5"/>
+    <circle cx="860" cy="220" r="3.5"/><circle cx="860" cy="410" r="3.5"/><circle cx="860" cy="600" r="3.5"/>
+  </g>
+  <g fill="#8e24aa">
+    <circle cx="650" cy="370" r="3.5"/><circle cx="620" cy="655" r="3.5"/><circle cx="470" cy="655" r="3.5"/>
+  </g>
+
+  <!-- ===================== LEGEND ===================== -->
+  <text x="70" y="804" font-size="13" font-weight="bold" fill="#263238">Legend</text>
+  <line x1="150" y1="800" x2="178" y2="800" stroke="#e53935" stroke-width="4"/>
+  <text x="184" y="804" font-size="12" fill="#263238">+12 V</text>
+  <line x1="248" y1="800" x2="276" y2="800" stroke="#263238" stroke-width="4"/>
+  <text x="282" y="804" font-size="12" fill="#263238">GND</text>
+  <line x1="338" y1="800" x2="366" y2="800" stroke="#fb8c00" stroke-width="4"/>
+  <text x="372" y="804" font-size="12" fill="#263238">3.3 V</text>
+  <line x1="430" y1="800" x2="458" y2="800" stroke="#1e88e5" stroke-width="4"/>
+  <text x="464" y="804" font-size="12" fill="#263238">PWM (GPIO13 &#8594; all 3 fans)</text>
+  <line x1="690" y1="800" x2="718" y2="800" stroke="#43a047" stroke-width="4"/>
+  <text x="724" y="804" font-size="12" fill="#263238">Tach (GPIO25/26/27, optional)</text>
+  <line x1="150" y1="826" x2="178" y2="826" stroke="#8e24aa" stroke-width="4"/>
+  <text x="184" y="830" font-size="12" fill="#263238">Button (GPIO14 &#8596; GND)</text>
+  <circle cx="430" cy="826" r="4" fill="#263238"/>
+  <text x="442" y="830" font-size="12" fill="#263238">= connected junction (plain crossings are NOT connected)</text>
+</svg>
